@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup bàn trộn Yamaha MG12XU</title>
+<style>
+:root{
+  --bg:#0f1420;--panel:#171e2e;--panel2:#1f2840;--line:#2c3757;
+  --text:#e8ecf6;--muted:#8d98b5;--accent:#3d8bff;--accent2:#ffb020;
+  --ok:#2fcf6b;--warn:#ff9d2f;--err:#ff5a5a;--r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,#13254d,#1b3a7a 60%,#0d63c9);padding:14px 18px;position:sticky;top:0;z-index:50;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.hin{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:10px;background:#0a1430;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid rgba(255,255,255,.15)}
+.ht{flex:1;min-width:200px}
+.ht h1{font-size:18px;font-weight:700}
+.ht p{font-size:12px;opacity:.75}
+.hbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:7px 12px;border-radius:8px;font-size:13px}
+.hbtn:hover{background:rgba(255,255,255,.22)}
+main{max-width:1500px;margin:0 auto;padding:16px 14px 60px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.mode{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:12px;text-align:left;color:var(--text);transition:.15s}
+.mode:hover{border-color:#4a5a88}
+.mode.active{border-color:var(--accent);background:linear-gradient(160deg,#1c2c52,#172038);box-shadow:0 0 0 3px rgba(61,139,255,.18)}
+.mode .ic{font-size:26px}
+.mode b{display:block;font-size:15px;margin-top:2px}
+.mode small{color:var(--muted);font-size:12px;display:block}
+.mode .cust{display:inline-block;margin-top:4px;font-size:11px;background:#5a3b00;color:#ffd27a;padding:1px 7px;border-radius:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card h2{font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card h3{font-size:13px;margin:12px 0 6px;color:var(--accent2);text-transform:uppercase;letter-spacing:.04em}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tb{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 11px;border-radius:8px;font-size:13px}
+.tb:hover{border-color:#4a5a88}
+.tb.on{background:#5a3b00;border-color:var(--accent2);color:#ffd27a}
+.tb.blue{background:#123a78;border-color:var(--accent)}
+.spacer{flex:1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 2px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.svgwrap{overflow:auto;border-radius:10px;background:#0a0d14;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+#mixer{display:block;width:100%;min-width:760px;touch-action:pan-x pan-y;user-select:none}
+#mixer.edit{touch-action:none}
+#mixer .ctl{cursor:pointer}
+#mixer .sel{stroke:#fff;stroke-width:2.5;stroke-dasharray:4 3}
+#info .empty{color:var(--muted)}
+#info .k{font-size:17px;font-weight:700}
+#info .ch{color:var(--muted);font-size:12px}
+#info .val{display:inline-block;margin:8px 0;padding:6px 12px;border-radius:8px;background:#123a78;font-weight:700;font-size:16px}
+#info .note{background:#2a2410;border-left:3px solid var(--accent2);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:13px}
+#info p{margin-top:6px;font-size:13px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:7px 8px 7px 40px;position:relative;border-bottom:1px dashed var(--line);cursor:pointer;font-size:13px}
+.steps li::before{content:counter(s);position:absolute;left:6px;top:7px;width:24px;height:24px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.steps li.done{opacity:.5;text-decoration:line-through}
+.steps li.done::before{content:'✓';background:var(--ok);color:#000;border-color:var(--ok)}
+.tips li{margin:4px 0 4px 18px;font-size:13px}
+.roles{display:grid;gap:4px;font-size:13px}
+.roles div{display:flex;gap:8px;padding:4px 6px;border-radius:6px;background:var(--panel2)}
+.roles span.n{min-width:48px;font-weight:700;color:var(--accent2)}
+.roles div.off{opacity:.45}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:center;white-space:nowrap}
+th{background:var(--panel2);position:sticky;top:0}
+td.l{text-align:left}
+tr.off td{opacity:.4}
+td.chg{color:#ffd27a;font-weight:700}
+.tablewrap{overflow:auto;max-height:none}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 12px;flex-wrap:wrap}
+.tab{background:none;border:none;color:var(--muted);padding:9px 14px;border-bottom:3px solid transparent;font-size:14px}
+.tab.active{color:#fff;border-bottom-color:var(--accent)}
+.tsec{display:none}.tsec.active{display:block}
+.diffbox{margin-top:8px}
+.diff-group{margin:8px 0;padding:8px 10px;background:var(--panel2);border-radius:8px}
+.diff-group b{color:var(--accent2)}
+.diff-group div{font-size:13px;padding:2px 0}
+.arrow{color:var(--accent)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.guide ol,.guide ul{margin-left:20px}
+.guide li{margin:5px 0;font-size:13px}
+.trouble{display:grid;gap:8px}
+.trouble details{background:var(--panel2);border-radius:8px;padding:9px 12px;border:1px solid var(--line)}
+.trouble summary{cursor:pointer;font-weight:600}
+.trouble ul{margin:8px 0 0 20px}
+.trouble li{margin:3px 0;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:14px}
+.modal.show{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.mbox h2{font-size:16px;margin-bottom:10px}
+.mrow{display:flex;gap:8px;align-items:center;margin:6px 0}
+.mrow label{min-width:56px;font-weight:700;color:var(--accent2)}
+.mrow input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:7px 9px;border-radius:7px;font:inherit}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:6px 8px;font:inherit}
+.warnbar{background:#3a1717;border:1px solid #7a2a2a;color:#ffc9c9;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123a78;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:200}
+.toast.show{opacity:1}
+.print-only{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:11px}
+  header,.modes,.toolbar,.tabs,#infoCard,.svgwrap,.legend,.noprint{display:none!important}
+  .card{border:none;padding:0;background:#fff}
+  .tsec{display:none!important}
+  #sec-table{display:block!important}
+  .print-only{display:block}
+  th,td{border:1px solid #999;color:#000;background:#fff!important}
+  td.chg{color:#000}
+  .grid{display:block}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="logo">🎛️</div>
+    <div class="ht">
+      <h1>Hướng dẫn setup bàn trộn Yamaha MG12XU</h1>
+      <p>Chọn chế độ → xem vị trí từng nút trên hình → làm theo các bước</p>
+    </div>
+    <button class="hbtn" id="btnNames">✏️ Đặt tên kênh</button>
+    <button class="hbtn" onclick="window.print()">🖨️ In bảng thông số</button>
+  </div>
+</header>
+
+<main>
+  <div class="modes" id="modes"></div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="toolbar">
+          <b id="modeTitle" style="font-size:15px"></b>
+          <span class="spacer"></span>
+          <button class="tb" id="btnEdit" title="Kéo nút xoay/fader để chỉnh theo phòng của anh">🖐️ Chỉnh tay: TẮT</button>
+          <button class="tb" id="btnRestore" title="Bỏ chỉnh tay, quay về thông số gợi ý">↺ Mặc định</button>
+          <button class="tb" id="zoomOut">－</button>
+          <button class="tb" id="zoomIn">＋</button>
+        </div>
+        <div class="svgwrap" id="svgwrap"><svg id="mixer" viewBox="0 0 1140 950" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="legend">
+          <span><i style="background:#ffb020;box-shadow:0 0 6px #ffb020"></i>Viền vàng = nút cần chỉnh khác mức 0</span>
+          <span><i style="background:#555"></i>Kênh mờ = không dùng (tắt ON, fader xuống hết)</span>
+          <span>👆 Chạm vào nút bất kỳ để xem giải thích</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="card" id="infoCard">
+        <h2>ℹ️ Chi tiết nút</h2>
+        <div id="info"><div class="empty">Chạm vào một nút xoay, nút bấm hoặc fader trên hình để xem nó làm gì và nên đặt ở đâu trong chế độ này.</div></div>
+      </div>
+      <div class="card">
+        <h2>🎤 Kênh nào dùng cho việc gì</h2>
+        <div class="roles" id="roles"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs noprint">
+    <button class="tab active" data-t="steps">✅ Các bước làm</button>
+    <button class="tab" data-t="table">📋 Bảng thông số</button>
+    <button class="tab" data-t="diff">🔁 Chuyển chế độ</button>
+    <button class="tab" data-t="guide">📘 Kiến thức cơ bản</button>
+    <button class="tab" data-t="trouble">🛠️ Xử lý sự cố</button>
+  </div>
+
+  <section class="tsec active" id="sec-steps">
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card"><h2>✅ Các bước thực hiện <small style="color:var(--muted);font-weight:400">(chạm để đánh dấu đã làm)</small></h2><ol class="steps" id="steps"></ol></div>
+      <div class="card"><h2>💡 Mẹo cho chế độ này</h2><ul class="tips" id="tips"></ul></div>
+    </div>
+  </section>
+
+  <section class="tsec" id="sec-table">
+    <div class="card">
+      <div class="print-only"><h2 id="printTitle"></h2></div>
+      <h2 class="noprint">📋 Bảng thông số – <span id="tableMode"></span></h2>
+      <div class="tablewrap"><table id="tbl"></table></div>
+      <h3>Khu vực tổng (master) và hiệu ứng</h3>
+      <div class="tablewrap"><table id="tblM"></table></div>
+      <p style="color:var(--muted);font-size:12px;margin-top:8px">Gain ghi theo vị trí kim đồng hồ (12 giờ = thẳng đứng). Đây là điểm bắt đầu — tinh chỉnh lại theo đèn PEAK khi nói/hát thử. EQ: dB so với vị trí giữa (0).</p>
+    </div>
+  </section>
+
+  <section class="tsec" id="sec-diff">
+    <div class="card">
+      <h2>🔁 Đang ở chế độ khác, muốn chuyển sang <span id="diffTo"></span></h2>
+      <div class="toolbar">Đang ở chế độ: <select id="diffFrom"></select></div>
+      <div class="warnbar">⚠️ Khi chuyển chế độ trong lúc đang có khách: kéo fader các mic xuống trước, chỉnh xong rồi mới đẩy lên lại để tránh tiếng "bụp" và hú.</div>
+      <div id="diffBox" class="diffbox"></div>
+    </div>
+  </section>
+
+  <section class="tsec" id="sec-guide">
+    <div class="guide">
+      <div class="card">
+        <h2>🔌 Thứ tự bật / tắt hệ thống</h2>
+        <h3>Bật</h3>
+        <ol>
+          <li>Kéo tất cả fader xuống hết, fader STEREO xuống hết.</li>
+          <li>Bật nguồn bàn trộn (công tắc phía sau), bật đầu thu micro không dây.</li>
+          <li>Bật +48V (PHANTOM) nếu dùng mic cổ ngỗng — chờ vài giây.</li>
+          <li><b>Cuối cùng</b> mới bật ampli / loa công suất.</li>
+          <li>Đẩy fader STEREO lên vạch 0, rồi lần lượt chỉnh từng kênh.</li>
+        </ol>
+        <h3>Tắt</h3>
+        <ol>
+          <li>Kéo fader STEREO xuống hết.</li>
+          <li>Tắt ampli / loa <b>trước</b>.</li>
+          <li>Tắt +48V, tắt bàn trộn, tắt đầu thu không dây, tắt pin mic.</li>
+        </ol>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px">Bật loa trước bàn trộn (hoặc tắt bàn trộn trước loa) sẽ gây tiếng "bụp" lớn, có thể hỏng loa.</p>
+      </div>
+      <div class="card">
+        <h2>🎚️ Chỉnh GAIN đúng cách (quan trọng nhất)</h2>
+        <ol>
+          <li>Đặt fader kênh ở vạch 0, EQ ở giữa, gain vặn nhỏ hết.</li>
+          <li>Nhấn nút <b>PFL</b> của kênh, đeo tai nghe hoặc nhìn đồng hồ đèn LED.</li>
+          <li>Cho người nói/hát <b>to nhất</b> như khi chạy chương trình.</li>
+          <li>Vặn GAIN lên đến khi đồng hồ nhảy quanh vạch 0 và đèn <b>PEAK đỏ</b> thỉnh thoảng mới nháy.</li>
+          <li>Nếu PEAK sáng liên tục → giảm gain (hoặc bật PAD 26dB nếu gain đã gần hết).</li>
+          <li>Nhả PFL. Từ đây chỉ dùng <b>fader</b> để to/nhỏ trong chương trình.</li>
+        </ol>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px">Kênh 1 và 2 mỗi kênh có 2 micro không dây: cho cả 2 mic nói thử, cân bằng 2 mic bằng nút âm lượng A/B trên đầu thu, rồi mới chỉnh gain trên bàn.</p>
+      </div>
+      <div class="card">
+        <h2>🎛️ Hiểu nhanh các nút</h2>
+        <ul>
+          <li><b>GAIN</b> (đen): độ nhạy đầu vào.</li>
+          <li><b>PAD 26dB</b>: giảm bớt khi nguồn quá to.</li>
+          <li><b>HPF 80Hz</b>: lọc tiếng ù, tiếng gió – bật cho mọi micro.</li>
+          <li><b>COMP</b> (vàng): làm đều tiếng to/nhỏ.</li>
+          <li><b>HIGH / MID / LOW</b> (xanh lá): chỉnh âm sắc cao – trung – trầm.</li>
+          <li><b>AUX1</b> (xanh dương): gửi ra loa kiểm âm sân khấu.</li>
+          <li><b>AUX2/FX</b> (trắng): gửi vào hiệu ứng vang/echo.</li>
+          <li><b>PAN</b> (đỏ): trái/phải – để giữa.</li>
+          <li><b>ON</b> (cam): bật kênh. <b>ST</b>: ra loa chính. <b>PFL</b>: nghe thử bằng tai nghe.</li>
+          <li><b>FX RTN</b>: lượng vang đưa ra loa. <b>STEREO</b>: tổng âm lượng.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>🔇 Nguyên tắc chống hú</h2>
+        <ul>
+          <li>Loa chính đặt <b>phía trước</b> người cầm mic, không chĩa vào mic.</li>
+          <li>Không đứng trước loa, không chĩa đầu mic về phía loa.</li>
+          <li>Nói gần mic (mic cầm tay 3–10 cm, cổ ngỗng 10–20 cm) và giữ gain thấp hơn.</li>
+          <li>Tắt nút ON / kéo fader các mic không dùng.</li>
+          <li>Bật HPF, giảm LOW cho mic nói; tránh tăng MID/HIGH quá +5 dB.</li>
+          <li>Khi hú: <b>kéo fader mic đó xuống ngay</b>, sau đó giảm nhẹ GAIN hoặc MID.</li>
+          <li>COMP vặn nhiều sẽ làm dễ hú hơn – giữ vừa phải.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tsec" id="sec-trouble">
+    <div class="card">
+      <h2>🛠️ Xử lý sự cố thường gặp</h2>
+      <div class="trouble">
+        <details><summary>🔇 Không có tiếng ra loa</summary><ul>
+          <li>Nút <b>ON</b> của kênh đã sáng cam chưa? Nút <b>ST</b> đã nhấn chưa?</li>
+          <li>Fader kênh và fader <b>STEREO</b> đã đẩy lên chưa?</li>
+          <li>Đèn đồng hồ LED có nhảy không? Có nhảy mà loa im → kiểm tra dây STEREO OUT và ampli/loa.</li>
+          <li>Đèn không nhảy → kiểm tra mic (pin, công tắc), đầu thu, dây cắm vào đúng kênh, gain.</li>
+          <li>Mic cổ ngỗng không có tiếng → kiểm tra nút <b>+48V PHANTOM</b> đã bật.</li>
+          <li>Kênh 11/12 không có nhạc → công tắc <b>LINE/USB</b> đúng nguồn chưa (RCA/jack = LINE, máy tính cáp USB = USB).</li>
+        </ul></details>
+        <details><summary>📢 Bị hú (rít, ù ù kéo dài)</summary><ul>
+          <li>Kéo ngay fader mic đang hú xuống, rồi đẩy lên từ từ.</li>
+          <li>Hú tiếng cao, rít → giảm HIGH hoặc MID 2–4 dB. Hú tiếng trầm, ù → giảm LOW, bật HPF.</li>
+          <li>Giảm GAIN, giảm COMP, giảm AUX2/FX (vang nhiều cũng dễ hú).</li>
+          <li>Tắt các mic không dùng; di chuyển người cầm mic ra phía sau loa.</li>
+          <li>Nếu có loa kiểm âm: giảm AUX1 của mic hoặc AUX1 MASTER.</li>
+        </ul></details>
+        <details><summary>🔊 Tiếng rè, vỡ, méo</summary><ul>
+          <li>Đèn PEAK đỏ sáng liên tục → giảm GAIN; nếu gain đã thấp → bật PAD 26dB.</li>
+          <li>Đầu thu không dây để mức LINE → bật PAD hoặc chuyển đầu thu sang mức MIC.</li>
+          <li>Đồng hồ tổng sáng đỏ → giảm các fader kênh, không đẩy STEREO quá vạch 0.</li>
+          <li>Nhạc nền vỡ → hạ âm lượng trên laptop/điện thoại khoảng 80–90%.</li>
+        </ul></details>
+        <details><summary>🗣️ Tiếng nói nghe ù, không rõ lời</summary><ul>
+          <li>Bật HPF, giảm LOW −3 đến −6 dB, tăng MID +2 dB, HIGH +2 dB.</li>
+          <li>Tắt hiệu ứng vang (AUX2/FX về 0 hoặc tắt FX RTN ON).</li>
+          <li>Nhắc người nói cầm mic gần hơn, không che đầu mic.</li>
+        </ul></details>
+        <details><summary>⚡ Có tiếng ù / rè nền khi không ai nói</summary><ul>
+          <li>Tắt ON các kênh không dùng, kéo fader xuống hết.</li>
+          <li>Kiểm tra dây jack lỏng; không để dây tín hiệu chạy song song với dây điện.</li>
+          <li>Laptop đang sạc gây ù → rút sạc thử, hoặc cắm nhạc qua USB.</li>
+          <li>Micro không dây: pin yếu → thay pin.</li>
+        </ul></details>
+        <details><summary>🎶 Vang/echo không có tác dụng</summary><ul>
+          <li>Nút <b>ON</b> của FX RTN đã sáng chưa? Fader FX RTN đã đẩy lên chưa?</li>
+          <li>Nút AUX2/FX của kênh mic đã vặn lên chưa? AUX2 SEND MASTER có ở 0 không?</li>
+          <li>Kiểm tra số chương trình SPX đang chọn trên màn hình.</li>
+        </ul></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modalNames">
+  <div class="mbox">
+    <h2>✏️ Đặt tên thiết bị cắm vào từng kênh</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:8px">Tên chỉ để hiển thị trên hình và bảng; thông số gợi ý vẫn giữ theo vai trò kênh. Lưu trên máy này.</p>
+    <div id="nameRows"></div>
+    <div class="mact">
+      <button class="tb" id="namesReset">Tên mặc định</button>
+      <button class="tb" id="namesCancel">Đóng</button>
+      <button class="tb blue" id="namesSave">Lưu</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== ĐỊNH NGHĨA BÀN TRỘN ===================== */
+const STRIPS=[
+  {id:'c1',label:'1',type:'mono'},{id:'c2',label:'2',type:'mono'},
+  {id:'c3',label:'3',type:'mono'},{id:'c4',label:'4',type:'mono'},
+  {id:'c56',label:'5/6',type:'stmic'},{id:'c78',label:'7/8',type:'stmic'},
+  {id:'c910',label:'9/10',type:'stline'},{id:'c1112',label:'11/12',type:'usb'}
+];
+const CTRLS={
+  mono:['gain','pad','hpf','comp','hi','mid','lo','aux1','pre','aux2','pan','on','st','g12','pfl','fader'],
+  stmic:['gain','hpf','hi','mid','lo','aux1','pre','aux2','pan','on','st','g12','pfl','fader'],
+  stline:['hi','lo','aux1','pre','aux2','pan','on','st','g12','pfl','fader'],
+  usb:['usb','hi','lo','aux1','pre','aux2','pan','on','st','g12','pfl','fader']
+};
+const DEFAULT_NAMES={
+  c1:'Đầu thu không dây A (2 mic)',c2:'Đầu thu không dây B (2 mic)',
+  c3:'Mic cổ ngỗng bục phát biểu',c4:'Mic dây (dự phòng)',
+  c56:'Đàn / nhạc cụ (dự phòng)',c78:'Dự phòng',
+  c910:'Nhạc nền phụ (dự phòng)',c1112:'Nhạc nền (RCA / USB)'
+};
+const SPX=['','REV HALL 1','REV HALL 2','REV ROOM 1','REV ROOM 2','REV STAGE 1','REV STAGE 2','REV PLATE','DRUM AMB','EARLY REF','GATE REVERB','SINGLE DELAY','STEREO DELAY','VOCAL ECHO','KARAOKE','FLANGER','PHASER','CHORUS 1','CHORUS 2','SYMPHONIC','TREMOLO','AUTO WAH','RADIO VOICE','DISTORTION','PITCH CHANGE'];
+
+// Mô tả nút: name, kind, min,max, color, desc
+const META={
+  gain:{n:'GAIN',k:'knob',min:0,max:10,c:'#1b1b1b',f:'clock',d:'Độ khuếch đại đầu vào. Chỉnh sao cho khi nói/hát to nhất, đèn PEAK đỏ chỉ thỉnh thoảng nháy. Đây là nút quan trọng nhất – chỉnh gain đúng trước, sau đó dùng fader để to/nhỏ.'},
+  pad:{n:'PAD 26dB',k:'btn',d:'Giảm 26 dB tín hiệu vào. Bật khi nguồn quá to (đầu thu không dây xuất mức LINE, đàn…) mà gain đã vặn thấp vẫn sáng PEAK.'},
+  hpf:{n:'HPF 80Hz',k:'btn',d:'Lọc bỏ âm trầm dưới 80 Hz: tiếng ù, tiếng gió, tiếng thổi/chạm mic, tiếng bước chân. Luôn bật cho micro nói và hát.'},
+  comp:{n:'COMP',k:'knob',min:0,max:10,c:'#f2c500',f:'num',d:'Bộ nén 1 nút: làm đều âm lượng giữa lúc nói to và nói nhỏ, giúp tiếng ổn định. Vừa phải là đủ; vặn quá nhiều tiếng bị "bẹp" và dễ hú.'},
+  hi:{n:'HIGH 10kHz',k:'knob',min:-15,max:15,c:'#1fbf4a',f:'db',d:'EQ âm cao: độ sáng, độ rõ phụ âm (s, x, t). Tăng nhẹ cho rõ lời; giảm nếu nghe chói, xì hoặc hú tiếng rít.'},
+  mid:{n:'MID 2.5kHz',k:'knob',min:-15,max:15,c:'#1fbf4a',f:'db',d:'EQ âm trung: độ "nổi", độ rõ của giọng. Tăng nhẹ giúp nghe rõ lời; tăng nhiều sẽ gắt và dễ hú.'},
+  lo:{n:'LOW 100Hz',k:'knob',min:-15,max:15,c:'#1fbf4a',f:'db',d:'EQ âm trầm: độ dày, ấm. Giảm cho micro nói để bớt ù, bớt hú; micro hát giữ gần 0; nhạc nền có thể tăng nhẹ.'},
+  aux1:{n:'AUX1',k:'knob',min:0,max:10,c:'#1a73e8',f:'num',d:'Gửi tín hiệu kênh ra cổng AUX1 SEND – thường nối với loa kiểm âm (monitor) quay về phía người hát. Không có loa kiểm âm thì để 0.'},
+  pre:{n:'PRE',k:'btn',d:'Khi bật PRE: lượng gửi AUX1 không phụ thuộc fader kênh (chuẩn cho loa kiểm âm). Khi tắt: AUX1 thay đổi theo fader.'},
+  aux2:{n:'AUX2/FX',k:'knob',min:0,max:10,c:'#e8e8e8',f:'num',d:'Gửi tín hiệu kênh vào bộ hiệu ứng SPX (vang, echo) và cổng AUX2. Vặn càng lớn kênh đó càng nhiều vang. Mic nói hội họp để 0.'},
+  pan:{n:'PAN / BAL',k:'knob',min:-10,max:10,c:'#e53935',f:'pan',d:'Cân bằng trái/phải. Hệ thống loa đôi phát cùng nội dung thì để chính giữa.'},
+  on:{n:'ON',k:'btn',d:'Bật/tắt kênh (đèn cam sáng = đang bật). Tắt các kênh không dùng để giảm nhiễu và chống hú.'},
+  st:{n:'ST',k:'btn',d:'Gán kênh ra đường STEREO (loa chính). Phải nhấn thì kênh mới ra loa.'},
+  g12:{n:'1-2 (GROUP)',k:'btn',d:'Gán kênh ra GROUP 1-2 (dùng khi ghi âm riêng hoặc chia vùng loa). Bình thường để tắt.'},
+  pfl:{n:'PFL',k:'btn',d:'Nghe thử riêng kênh này qua tai nghe và đồng hồ LED mà không ảnh hưởng loa. Dùng khi chỉnh gain, xong thì nhả ra.'},
+  usb:{n:'LINE / USB',k:'sw',a:'LINE',b:'USB',d:'Chọn nguồn cho kênh 11/12: LINE = dây RCA/jack từ điện thoại, laptop; USB = phát nhạc từ máy tính qua cáp USB (bàn trộn đóng vai trò card âm thanh).'},
+  fader:{n:'FADER',k:'fader',d:'Âm lượng của kênh ra loa. Vạch 0 là mức chuẩn. Trong lúc chạy chương trình, to/nhỏ bằng fader, không vặn gain.'},
+  phantom:{n:'PHANTOM +48V',k:'btn',d:'Cấp nguồn 48V cho micro điện dung (mic cổ ngỗng bục phát biểu thường cần). Một nút cho chung các kênh mic. Luôn kéo fader STEREO xuống trước khi bật/tắt để tránh tiếng "bụp".'},
+  program:{n:'PROGRAM (SPX)',k:'knob',min:1,max:24,c:'#222',f:'prog',d:'Chọn loại hiệu ứng (24 chương trình, số hiện trên màn hình đỏ). Bảng tên chương trình in ngay cạnh màn hình – nên đối chiếu lại số thứ tự trên máy.'},
+  param:{n:'PARAMETER',k:'knob',min:0,max:10,c:'#222',f:'num',d:'Thông số chính của hiệu ứng: độ dài vang (với REVERB) hoặc thời gian lặp (với ECHO/DELAY/KARAOKE). Vặn phải = vang dài/echo thưa hơn.'},
+  phones:{n:'PHONES',k:'knob',min:0,max:10,c:'#1a73e8',f:'num',d:'Âm lượng tai nghe. Vặn nhỏ trước khi đeo tai nghe.'},
+  source:{n:'SOURCE',k:'sw',a:'STEREO',b:'GROUP',d:'Chọn tín hiệu cho tai nghe / MONITOR OUT: STEREO hay GROUP 1-2. Khi nhấn PFL ở kênh nào thì tai nghe nghe kênh đó.'},
+  aux1m:{n:'AUX1 MASTER',k:'knob',min:0,max:10,c:'#1a73e8',f:'num',d:'Tổng âm lượng cổng AUX1 (loa kiểm âm). Không dùng loa kiểm âm thì để 0.'},
+  aux2m:{n:'AUX2 MASTER',k:'knob',min:0,max:10,c:'#e8e8e8',f:'num',d:'Tổng âm lượng cổng AUX2 SEND. Bộ hiệu ứng nội SPX lấy tín hiệu từ các nút AUX2/FX của kênh.'},
+  fxAux1:{n:'FX → AUX1',k:'knob',min:0,max:10,c:'#1a73e8',f:'num',d:'Gửi tiếng vang của hiệu ứng sang loa kiểm âm (AUX1) để ca sĩ nghe được vang của mình.'},
+  fxOn:{n:'FX RTN ON',k:'btn',d:'Bật/tắt đường trả hiệu ứng. Tắt = không có vang/echo ra loa (dùng cho hội họp).'},
+  fxPfl:{n:'FX PFL',k:'btn',d:'Nghe thử riêng tiếng hiệu ứng qua tai nghe.'},
+  fxFader:{n:'FX RTN FADER',k:'fader',d:'Lượng tiếng vang/echo trộn vào loa chính. Vang nghe "ngợp" thì kéo xuống.'},
+  grpOn:{n:'GROUP ON',k:'btn',d:'Bật/tắt GROUP 1-2. Không dùng group thì tắt.'},
+  grpSt:{n:'GROUP → ST',k:'btn',d:'Đưa GROUP 1-2 vào đường STEREO chính.'},
+  grpFader:{n:'GROUP 1-2 FADER',k:'fader',d:'Âm lượng GROUP 1-2.'},
+  stFader:{n:'STEREO (TỔNG)',k:'fader',d:'Tổng âm lượng ra loa chính. Thường để ở vạch 0; nếu loa quá to, giảm ở ampli/loa công suất thay vì kéo thấp fader này.'}
+};
+const MASTER_KEYS=['phantom','program','param','phones','source','aux1m','aux2m','fxAux1','fxOn','fxPfl','fxFader','grpOn','grpSt','grpFader','stFader'];
+const FMARKS=[10,5,0,-5,-10,-15,-20,-30,-40,-60]; // -60 = ∞
+
+/* ===================== TRẠNG THÁI GỐC ===================== */
+function baseState(){
+  const s={};
+  STRIPS.forEach(st=>{
+    CTRLS[st.type].forEach(k=>{
+      let v=0;
+      if(META[k].k==='btn'||META[k].k==='sw')v=false;
+      if(k==='st')v=true;
+      if(k==='fader')v=-60;
+      s[st.id+'.'+k]=v;
+    });
+  });
+  Object.assign(s,{'m.phantom':false,'m.program':1,'m.param':5,'m.phones':3,'m.source':false,'m.aux1m':0,'m.aux2m':0,
+    'm.fxAux1':0,'m.fxOn':false,'m.fxPfl':false,'m.fxFader':-60,'m.grpOn':false,'m.grpSt':false,'m.grpFader':-60,'m.stFader':-60});
+  return s;
+}
+function apply(s,id,o){for(const k in o){const key=id+'.'+k;if(key in s)s[key]=o[k];}}
+
+// Mẫu thông số
+const SPEECH={on:true,st:true,hpf:true,gain:4,comp:3,hi:2,mid:1,lo:-4,aux1:0,aux2:0,pan:0,fader:0};
+const VOCAL={on:true,st:true,hpf:true,gain:5,comp:4,hi:3,mid:0,lo:-1,aux1:0,pre:true,aux2:4,pan:0,fader:0};
+const MUSIC={on:true,st:true,hi:0,lo:0,aux1:0,aux2:0,pan:0,fader:-5};
+
+/* ===================== CÁC CHẾ ĐỘ ===================== */
+const MODES=[
+ {id:'meeting',ic:'🏛️',name:'Hội họp / Hội nghị',short:'Rõ lời, không vang, chống hú',
+  roles:{c1:'Mic không dây – đại biểu phát biểu dưới hội trường',c2:'Mic không dây – đại biểu / thư ký',c3:'Mic cổ ngỗng – chủ tọa / bục phát biểu',c1112:'Nhạc nền lúc đón khách, giải lao (nhỏ)'},
+  build(s){
+    apply(s,'c1',SPEECH);apply(s,'c2',SPEECH);
+    apply(s,'c3',{...SPEECH,gain:5,mid:2,lo:-5,hi:1});
+    apply(s,'c1112',{...MUSIC,fader:-15,lo:-2});
+    Object.assign(s,{'m.phantom':true,'m.program':3,'m.param':3,'m.fxOn':false,'m.fxFader':-60,'m.stFader':0,'m.phones':3});
+  },
+  notes:{
+    'c1.gain':'Đầu thu không dây thường ra tín hiệu khá mạnh nên gain thấp (khoảng 9–11 giờ). Nếu PEAK đỏ liên tục dù gain thấp → bật PAD.',
+    'c3.gain':'Mic cổ ngỗng cần gain cao hơn một chút (khoảng 11–12 giờ) và phải bật +48V.',
+    'c1.lo':'Giảm trầm giúp tiếng nói gọn, rõ chữ và bớt hú trong hội trường.',
+    'c1.aux2':'Hội họp không dùng vang – để 0 để tiếng nói rõ ràng.',
+    'c1112.fader':'Nhạc nền nhỏ khi đón khách; khi khai mạc kéo xuống hết.',
+    'm.fxOn':'Tắt FX RTN để chắc chắn không có tiếng vang.',
+    'm.phantom':'Bật để mic cổ ngỗng hoạt động.'
+  },
+  steps:[
+   'Kéo tất cả fader xuống, bật bàn trộn và đầu thu không dây, bật +48V, sau cùng bật ampli/loa.',
+   'Đẩy fader STEREO lên vạch 0. Tắt nút ON của các kênh không dùng (4, 5/6, 7/8, 9/10).',
+   'Bật HPF cho kênh 1, 2, 3. Đặt EQ: HIGH +2, MID +1, LOW −4 (kênh 3: HIGH +1, MID +2, LOW −5).',
+   'Kênh 1: bật 2 mic không dây, cân bằng 2 mic bằng nút A/B trên đầu thu. Nhấn PFL, nói to, chỉnh GAIN đến khi PEAK thỉnh thoảng mới nháy. Nhả PFL.',
+   'Làm tương tự cho kênh 2 (2 mic còn lại) và kênh 3 (mic cổ ngỗng – nói cách mic 10–20 cm).',
+   'COMP khoảng 9–10 giờ (số 3) cho kênh 1, 2, 3. AUX2/FX = 0. Nút FX RTN ON tắt.',
+   'Đẩy fader kênh 1, 2, 3 lên vạch 0. Đi xuống hội trường nghe thử – to/nhỏ chỉnh bằng fader.',
+   'Kiểm tra hú: cầm mic đi gần loa – nếu hú thì giảm fader/gain, giảm MID hoặc HIGH 2 dB.',
+   'Nhạc đón khách: kênh 11/12 fader khoảng −15; khi khai mạc kéo xuống hết.'
+  ],
+  tips:[
+   'Mic không dùng thì <b>tắt công tắc trên mic</b> hoặc tắt ON trên bàn – càng ít mic mở càng ít hú.',
+   'Mỗi kênh 1 và 2 có 2 micro chung 1 nút trên bàn: nếu 1 mic nhỏ hơn mic kia, chỉnh ở <b>đầu thu</b>, không chỉnh trên bàn.',
+   'Khi chủ tọa nói ở mic cổ ngỗng, có thể kéo fader kênh 1, 2 xuống khoảng −10 để bớt tiếng ồn hội trường.',
+   'Người nói nhỏ: nhắc cầm mic gần miệng hơn thay vì tăng gain (tăng gain dễ hú).',
+   'Ghi âm cuộc họp: cắm cáp USB vào máy tính – bàn trộn phát tín hiệu tổng ra máy tính.'
+  ]},
+ {id:'show',ic:'🎭',name:'Văn nghệ / Biểu diễn',short:'Ca sĩ + beat/đàn, vang Hall',
+  roles:{c1:'Mic không dây – ca sĩ / tốp ca',c2:'Mic không dây – ca sĩ / tốp ca',c3:'Mic cổ ngỗng – MC dẫn chương trình',c56:'Đàn organ / keyboard (nếu có)',c1112:'Nhạc beat (laptop / điện thoại)'},
+  build(s){
+    apply(s,'c1',VOCAL);apply(s,'c2',VOCAL);
+    apply(s,'c3',{...SPEECH,gain:5,mid:2,lo:-5,hi:1,aux2:1});
+    apply(s,'c56',{on:true,st:true,gain:3,hpf:false,hi:0,mid:0,lo:0,aux1:3,pre:true,aux2:2,pan:0,fader:-5});
+    apply(s,'c1112',{...MUSIC,hi:1,lo:2,aux1:4,pre:true,fader:-5});
+    Object.assign(s,{'m.phantom':true,'m.program':1,'m.param':5,'m.fxOn':true,'m.fxFader':-5,'m.fxAux1':2,'m.aux1m':6,'m.aux2m':6,'m.stFader':0,'m.phones':3});
+  },
+  notes:{
+    'c1.aux2':'Lượng vang cho giọng hát. Bài chậm, trữ tình tăng lên 5–6; bài nhanh giảm còn 3.',
+    'c1.aux1':'Nếu có loa kiểm âm cho ca sĩ: tăng lên 4–6 (PRE bật). Không có thì để 0.',
+    'c1.comp':'Nén vừa phải giúp tiếng hát đều, không bị lúc to lúc nhỏ.',
+    'c1112.aux1':'Đưa beat vào loa kiểm âm để ca sĩ nghe nhạc, hát đúng nhịp.',
+    'c1112.lo':'Tăng nhẹ trầm cho beat chắc tiếng hơn.',
+    'c56.gain':'Chỉnh theo đèn PEAK khi đàn đánh to nhất. Không cắm đàn thì tắt ON kênh này.',
+    'm.program':'1. REV HALL 1 – vang hội trường, hợp hát trữ tình. Có thể thử 7. REV PLATE cho bài nhanh, giọng sáng.',
+    'm.param':'Độ dài vang. Hội trường nhỏ, bài nhanh: 3–4. Bài chậm: 5–6.',
+    'm.fxFader':'Nghe ở dưới khán phòng: vang vừa đủ "mượt" giọng, không bị nhòe lời.',
+    'c3.aux2':'MC chỉ cần rất ít vang hoặc 0 để nói rõ.'
+  },
+  steps:[
+   'Kéo tất cả fader xuống, bật bàn trộn, đầu thu, +48V, cuối cùng bật ampli/loa. Đẩy STEREO lên vạch 0.',
+   'Kênh 11/12: chọn LINE (dây RCA) hoặc USB (máy tính). Phát beat, chỉnh âm lượng máy phát khoảng 80–90%, fader −5.',
+   'Kênh 1, 2: bật HPF, EQ HIGH +3, MID 0, LOW −1, COMP số 4. Cho ca sĩ hát to nhất, chỉnh GAIN theo PEAK.',
+   'Chọn hiệu ứng: vặn PROGRAM đến số 1 (REV HALL 1), PARAMETER khoảng 12 giờ. Bật nút ON của FX RTN, fader FX RTN −5.',
+   'Vặn AUX2/FX kênh 1, 2 lên số 4 – nghe vang, tăng/giảm cho vừa. AUX2 MASTER khoảng 6.',
+   'Kênh 3 (MC): EQ nói (LOW −5, MID +2), AUX2/FX gần 0, fader 0.',
+   'Nếu có loa kiểm âm ở AUX1: nhấn PRE, AUX1 mic số 4–5, AUX1 beat số 4, AUX1 MASTER số 6.',
+   'Đàn organ (nếu có) cắm 5/6: chỉnh gain theo PEAK, fader −5, cân với beat.',
+   'Cho ca sĩ hát thử cùng beat, đứng dưới khán phòng cân lại: giọng phải nổi rõ hơn nhạc một chút.'
+  ],
+  tips:[
+   'Giọng bị chìm trong nhạc: kéo fader <b>nhạc xuống</b> trước, thay vì đẩy mic lên (đẩy mic dễ hú).',
+   'Tốp ca nhiều người chung 1 mic: tăng gain nhẹ, nhắc mọi người đứng gần mic.',
+   'Hát song ca nam – nữ: dùng kênh 1 cho nam, kênh 2 cho nữ để chỉnh riêng (nữ có thể giảm HIGH 1–2 dB nếu chói).',
+   'Giữa các tiết mục MC nói: kéo nhỏ fader beat; tắt mic ca sĩ không dùng.',
+   'Đổi bài chậm ↔ nhanh: chỉ cần chỉnh <b>fader FX RTN</b> (lượng vang tổng).'
+  ]},
+ {id:'karaoke',ic:'🎤',name:'Hát Karaoke',short:'Echo karaoke, beat từ USB/RCA',
+  roles:{c1:'Mic không dây – người hát',c2:'Mic không dây – người hát (song ca)',c1112:'Nhạc karaoke (USB / RCA từ đầu karaoke, laptop, điện thoại)'},
+  build(s){
+    apply(s,'c1',{...VOCAL,comp:5,hi:2,mid:1,lo:-2,aux2:5,pre:false});
+    apply(s,'c2',{...VOCAL,comp:5,hi:2,mid:1,lo:-2,aux2:5,pre:false});
+    apply(s,'c1112',{...MUSIC,hi:1,lo:3,fader:-5});
+    Object.assign(s,{'m.phantom':false,'m.program':14,'m.param':5,'m.fxOn':true,'m.fxFader':0,'m.aux2m':6,'m.stFader':0,'m.phones':3});
+  },
+  notes:{
+    'c1.aux2':'Lượng echo karaoke cho giọng. 5 là vừa; thích "ngọt" hơn thì 6–7, nhưng nhiều quá sẽ nhòe lời và dễ hú.',
+    'c1.comp':'Nén nhiều hơn một chút để người hát không chuyên vẫn nghe đều.',
+    'm.program':'14. KARAOKE – echo lặp kiểu karaoke. Có thể thử 13. VOCAL ECHO hoặc 1. REV HALL 1 nếu thích vang mềm hơn.',
+    'm.param':'Thời gian lặp echo: vặn trái = echo dày, nhanh; vặn phải = echo thưa, dài. Bài nhanh nên để nhỏ hơn.',
+    'm.phantom':'Không dùng mic cổ ngỗng thì tắt +48V.',
+    'c1112.lo':'Tăng trầm cho beat chắc, sôi động hơn.',
+    'c3.on':'Không dùng mic cổ ngỗng cho karaoke – tắt để tránh hú.'
+  },
+  steps:[
+   'Kéo các fader xuống, bật bàn trộn, đầu thu không dây, sau cùng bật ampli/loa. Đẩy STEREO lên 0.',
+   'Kết nối nhạc: dây RCA vào 11/12 → gạt LINE; hoặc cáp USB từ máy tính → gạt USB (chọn "Yamaha MG-XU" làm loa trên máy tính).',
+   'Phát nhạc, kênh 11/12 bật ON, EQ LOW +3, HIGH +1, fader −5.',
+   'Tắt kênh 3 (mic cổ ngỗng) và các kênh không dùng. Có thể tắt +48V.',
+   'Kênh 1, 2: bật HPF, EQ HIGH +2, MID +1, LOW −2, COMP số 5. Hát thử to, chỉnh GAIN theo PEAK.',
+   'Chọn hiệu ứng: vặn PROGRAM đến số 14 (KARAOKE), PARAMETER 12 giờ. Bật FX RTN ON, fader FX RTN vạch 0.',
+   'Vặn AUX2/FX kênh 1, 2 lên số 5, nghe thử và chỉnh theo sở thích.',
+   'Cân bằng: giọng hát nổi hơn nhạc một chút. Nhạc to quá → kéo fader 11/12 xuống.'
+  ],
+  tips:[
+   'Không để người hát đứng trước loa hoặc chĩa mic vào loa – nguyên nhân hú số 1 khi karaoke.',
+   'Không cầm vào phần lưới đầu mic (bịt đầu mic) – tiếng sẽ ù và dễ hú.',
+   'Âm lượng trên laptop/điện thoại/đầu karaoke để khoảng 80–90%, chỉnh to nhỏ nhạc bằng fader.',
+   'Hát quá to bị vỡ: kéo fader mic xuống hoặc nhắc cầm mic xa miệng hơn một chút.',
+   'Muốn đổi echo sang vang mềm: PROGRAM số 1 (REV HALL 1) hoặc 7 (REV PLATE).'
+  ]},
+ {id:'ceremony',ic:'🎖️',name:'Lễ / MC + Nhạc nền',short:'Chào cờ, khai mạc, phát nhạc lễ',
+  roles:{c1:'Mic không dây – MC dẫn chương trình',c2:'Mic không dây – dự phòng (đẩy lên khi dùng)',c3:'Mic cổ ngỗng – lãnh đạo phát biểu tại bục',c1112:'Nhạc lễ: Quốc ca, nhạc chào cờ, nhạc nền (to)'},
+  build(s){
+    apply(s,'c1',{...SPEECH,aux2:1});
+    apply(s,'c2',{...SPEECH,fader:-60});
+    apply(s,'c3',{...SPEECH,gain:5,mid:2,lo:-5,hi:1});
+    apply(s,'c1112',{...MUSIC,hi:1,lo:1,fader:0});
+    Object.assign(s,{'m.phantom':true,'m.program':3,'m.param':3,'m.fxOn':true,'m.fxFader':-15,'m.aux2m':5,'m.stFader':0,'m.phones':3});
+  },
+  notes:{
+    'c1.aux2':'Một chút vang phòng (ROOM) cho giọng MC trang trọng hơn. Không thích thì để 0.',
+    'c2.fader':'Mic dự phòng: bật ON sẵn nhưng fader xuống hết, khi cần dùng mới đẩy lên vạch 0.',
+    'c1112.fader':'Quốc ca/nhạc lễ phát ở vạch 0. Nhạc nền khi MC đọc: kéo xuống −15 đến −20.',
+    'm.program':'3. REV ROOM 1 – vang phòng ngắn, nhẹ, không làm nhòe lời nói.',
+    'm.fxFader':'Rất ít vang – chỉ để giọng MC đỡ khô.',
+    'c3.gain':'Lãnh đạo phát biểu ở bục: chỉnh gain khi người nói thử ở khoảng cách 15–20 cm.'
+  },
+  steps:[
+   'Kéo các fader xuống, bật bàn trộn, đầu thu không dây, +48V, sau cùng bật ampli/loa. STEREO lên vạch 0.',
+   'Chuẩn bị nhạc lễ (Quốc ca, nhạc chào cờ) trên laptop/điện thoại, cắm vào 11/12, gạt LINE hoặc USB. Âm lượng máy phát 80–90%.',
+   'Phát thử Quốc ca, đẩy fader 11/12 lên vạch 0, nghe ở cuối hội trường – đủ to, không vỡ.',
+   'Kênh 1 (MC) và kênh 3 (bục): bật HPF, EQ nói (LOW −4/−5, MID +1/+2, HIGH +1/+2), COMP số 3, chỉnh GAIN theo PEAK.',
+   'Hiệu ứng: PROGRAM số 3 (REV ROOM 1), FX RTN ON, fader FX RTN −15, AUX2/FX kênh 1 số 1.',
+   'Kênh 2 bật ON, chỉnh gain sẵn nhưng fader để dưới cùng – làm mic dự phòng.',
+   'Trong buổi lễ: khi phát nhạc → kéo mic MC xuống; khi MC nói → kéo nhạc xuống −20 hoặc hết.',
+   'Khi lãnh đạo lên bục: đẩy fader kênh 3 lên vạch 0, kéo nhỏ mic không dùng.'
+  ],
+  tips:[
+   'Lập sẵn danh sách nhạc theo thứ tự chương trình, tắt thông báo / chế độ ngủ trên máy phát nhạc.',
+   'Dùng laptop nên phát qua USB (gạt 11/12 sang USB) – tránh ù do sạc, tiếng sạch hơn.',
+   'Kiểm tra trước 30 phút: phát Quốc ca thử, thử mic bục, thay pin mic không dây.',
+   'Kéo/đẩy fader nhạc từ từ (2–3 giây) cho nhạc vào/ra mượt, không bị "cụt".',
+   'Lễ ngoài trời có gió: bật HPF, dùng mút chắn gió cho mic, giảm LOW thêm.'
+  ]}
+];
+
+/* ===================== LƯU TRỮ ===================== */
+const LS={get(k,d){try{const v=localStorage.getItem('mg12xu.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mg12xu.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('mg12xu.'+k)}catch(e){}}};
+let names=Object.assign({},DEFAULT_NAMES,LS.get('names',{}));
+function presetState(m){const s=baseState();m.build(s);return s;}
+function modeState(m){const c=LS.get('custom.'+m.id,null);return c?Object.assign(presetState(m),c):presetState(m);}
+const BASE=baseState();
+
+let curMode=MODES.find(m=>m.id===LS.get('mode','meeting'))||MODES[0];
+let state=modeState(curMode);
+let editMode=false,selected=null,zoom=1;
+
+/* ===================== ĐỊNH DẠNG GIÁ TRỊ ===================== */
+function clockOf(v,min,max){
+  const ang=-135+270*(v-min)/(max-min);
+  let h=12+ang/30; h=Math.round(h*2)/2; if(h>12.4)h-=12;
+  const whole=Math.floor(h),half=h-whole>=.5;
+  return (whole===0?12:whole)+' giờ'+(half?' rưỡi':'');
+}
+function fmtDb(v){return v<=-60?'−∞ (xuống hết)':(v>0?'+':v<0?'−':'')+Math.abs(v)+' dB'+(v===0?' (vạch 0)':'');}
+function fmt(k,v){
+  const m=META[k];
+  if(m.k==='btn')return v?'BẬT':'TẮT';
+  if(m.k==='sw')return v?m.b:m.a;
+  if(m.k==='fader')return fmtDb(v);
+  switch(m.f){
+    case 'clock':return v<=0?'Nhỏ hết':'≈ '+clockOf(v,m.min,m.max);
+    case 'db':return v===0?'0 (giữa)':(v>0?'+':'−')+Math.abs(v)+' dB';
+    case 'pan':return v===0?'Giữa':(v<0?'Trái ':'Phải ')+Math.abs(v);
+    case 'prog':return v+'. '+SPX[v];
+    default:return v<=0?'0 (tắt)':v+' / 10  (≈ '+clockOf(v,m.min,m.max)+')';
+  }
+}
+function fmtShort(k,v){
+  const m=META[k];
+  if(m.k==='btn')return v?'●':'–';
+  if(m.k==='sw')return v?m.b:m.a;
+  if(m.k==='fader')return v<=-60?'−∞':(v>0?'+':'')+v;
+  if(m.f==='clock')return v<=0?'min':clockOf(v,m.min,m.max).replace(' giờ','h').replace(' rưỡi','½');
+  if(m.f==='db')return v===0?'0':(v>0?'+':'')+v;
+  if(m.f==='pan')return v===0?'C':(v<0?'L':'R')+Math.abs(v);
+  if(m.f==='prog')return v;
+  return v;
+}
+const keyName=key=>{const [id,k]=key.split('.');return id==='m'?'Khu tổng':'Kênh '+STRIPS.find(s=>s.id===id).label;};
+
+/* ===================== VẼ BÀN TRỘN (SVG) ===================== */
+const CW=96,X0=20;
+const Y={hdr:8,gain:92,btn1:134,comp:178,hi:232,mid:286,lo:340,aux1:396,pre:436,aux2:478,pan:532,on:578,peak:603,assign:625,pfl:650,fTop:680,fBot:900};
+function fader2y(db){ // db -> y
+  let i;
+  if(db<=-60)i=9;else if(db>=10)i=0;
+  else{for(let j=0;j<9;j++){const a=FMARKS[j],b=FMARKS[j+1];if(db<=a&&db>=b){i=j+(a-db)/(a-b);break;}}}
+  return Y.fTop+10+(Y.fBot-Y.fTop-20)*i/9;
+}
+function y2fader(y){
+  let i=(y-Y.fTop-10)/(Y.fBot-Y.fTop-20)*9;i=Math.max(0,Math.min(9,i));
+  const j=Math.min(8,Math.floor(i)),t=i-j,a=FMARKS[j],b=FMARKS[j+1];
+  let db=Math.round(a+(b-a)*t);
+  if(db<-55)db=-60; if(Math.abs(db)<=1)db=0;
+  return db;
+}
+function changed(key){return state[key]!==BASE[key]&&!(key.endsWith('.st')&&state[key]);}
+function knobSVG(key,x,y,label,r=15){
+  const k=key.split('.')[1],m=META[k],v=state[key];
+  const t=(v-m.min)/(m.max-m.min),ang=(-135+270*t)*Math.PI/180;
+  const center=(m.f==='db'||m.f==='pan');
+  const a0=center?0:-135*Math.PI/180;
+  const R=r+5;
+  const pt=a=>[x+R*Math.sin(a),y-R*Math.cos(a)];
+  let arc='';
+  if(Math.abs(ang-a0)>0.01){
+    const [x1,y1]=pt(a0),[x2,y2]=pt(ang),large=Math.abs(ang-a0)>Math.PI?1:0,sw=ang>a0?1:0;
+    arc=`<path d="M${x1} ${y1} A${R} ${R} 0 ${large} ${sw} ${x2} ${y2}" stroke="#ffb020" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  }
+  // track
+  const [tx1,ty1]=pt(-135*Math.PI/180),[tx2,ty2]=pt(135*Math.PI/180);
+  const light=['#e8e8e8','#f2c500'].includes(m.c);
+  const pc=light?'#111':'#fff';
+  const px=x+(r-3)*Math.sin(ang),py=y-(r-3)*Math.cos(ang);
+  const ch=changed(key);
+  return `<g class="ctl" data-key="${key}">
+   <text x="${x}" y="${y-r-9}" fill="#9aa6c3" font-size="8.5" text-anchor="middle">${label||m.n}</text>
+   <path d="M${tx1} ${ty1} A${R} ${R} 0 1 1 ${tx2} ${ty2}" stroke="#2d3550" stroke-width="3" fill="none" stroke-linecap="round"/>
+   ${arc}
+   <circle cx="${x}" cy="${y}" r="${r+1.5}" fill="#0b0b0b"/>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="${m.c}" stroke="${ch?'#ffb020':'#000'}" stroke-width="${ch?2:1}" ${ch?'filter="url(#glow)"':''}/>
+   <circle cx="${x}" cy="${y}" r="${r-5}" fill="none" stroke="rgba(0,0,0,.25)"/>
+   <line x1="${x}" y1="${y}" x2="${px}" y2="${py}" stroke="${pc}" stroke-width="3" stroke-linecap="round"/>
+   <text x="${x+r+6}" y="${y+r+4}" fill="${ch?'#ffd27a':'#6c7898'}" font-size="9" text-anchor="start" font-weight="${ch?700:400}">${fmtShort(k,v)}</text>
+   ${selected===key?`<circle cx="${x}" cy="${y}" r="${r+9}" fill="none" class="sel"/>`:''}
+  </g>`;
+}
+function btnSVG(key,x,y,label,w=30,h=15,lit='#ff9d2f'){
+  const k=key.split('.')[1],v=state[key],ch=changed(key);
+  const on=!!v;
+  const fill=k==='on'||k==='fxOn'||k==='grpOn'?(on?lit:'#3a3a3a'):(on?'#d9d9d9':'#3a3a3a');
+  const tc=on?'#111':'#aaa';
+  return `<g class="ctl" data-key="${key}">
+   <rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${ch?'#ffb020':'#111'}" stroke-width="${ch?2:1}" ${on&&(k==='on'||k==='fxOn'||k==='grpOn')?'filter="url(#glow)"':''}/>
+   <text x="${x}" y="${y+3.2}" fill="${tc}" font-size="8.5" font-weight="700" text-anchor="middle">${label||META[k].n}</text>
+   ${selected===key?`<rect x="${x-w/2-4}" y="${y-h/2-4}" width="${w+8}" height="${h+8}" rx="5" fill="none" class="sel"/>`:''}
+  </g>`;
+}
+function swSVG(key,x,y){
+  const k=key.split('.')[1],m=META[k],v=state[key],ch=changed(key);
+  return `<g class="ctl" data-key="${key}">
+   <rect x="${x-34}" y="${y-9}" width="68" height="18" rx="9" fill="#262c3d" stroke="${ch?'#ffb020':'#111'}" stroke-width="${ch?2:1}"/>
+   <rect x="${v?x:x-33}" y="${y-8}" width="33" height="16" rx="8" fill="#d9d9d9"/>
+   <text x="${x-17}" y="${y+3}" font-size="8" font-weight="700" text-anchor="middle" fill="${v?'#8d98b5':'#111'}">${m.a}</text>
+   <text x="${x+17}" y="${y+3}" font-size="8" font-weight="700" text-anchor="middle" fill="${v?'#111':'#8d98b5'}">${m.b}</text>
+   ${selected===key?`<rect x="${x-38}" y="${y-13}" width="76" height="26" rx="12" fill="none" class="sel"/>`:''}
+  </g>`;
+}
+function faderSVG(key,x,cap='#cfcfcf'){
+  const v=state[key],y=fader2y(v),ch=changed(key);
+  let marks='';
+  FMARKS.forEach((d,i)=>{const yy=Y.fTop+10+(Y.fBot-Y.fTop-20)*i/9;
+    marks+=`<line x1="${x-22}" y1="${yy}" x2="${x-12}" y2="${yy}" stroke="#56607e"/><text x="${x-25}" y="${yy+3}" fill="#6c7898" font-size="8" text-anchor="end">${d<=-60?'∞':Math.abs(d)}</text>`;});
+  return `<g class="ctl" data-key="${key}" data-fader="1">
+   <rect x="${x-30}" y="${Y.fTop}" width="60" height="${Y.fBot-Y.fTop}" fill="transparent"/>
+   ${marks}
+   <rect x="${x-3}" y="${Y.fTop+4}" width="6" height="${Y.fBot-Y.fTop-8}" rx="3" fill="#050505" stroke="#2d3550"/>
+   <g ${ch?'filter="url(#glow)"':''}>
+    <rect x="${x-16}" y="${y-11}" width="32" height="22" rx="3" fill="${cap}" stroke="${ch?'#ffb020':'#222'}" stroke-width="${ch?2:1}"/>
+    <line x1="${x-14}" y1="${y}" x2="${x+14}" y2="${y}" stroke="#111" stroke-width="2"/>
+    <line x1="${x-14}" y1="${y-5}" x2="${x+14}" y2="${y-5}" stroke="rgba(0,0,0,.25)"/>
+    <line x1="${x-14}" y1="${y+5}" x2="${x+14}" y2="${y+5}" stroke="rgba(0,0,0,.25)"/>
+   </g>
+   <text x="${x+19}" y="${y+3}" fill="${ch?'#ffd27a':'#6c7898'}" font-size="9" font-weight="700">${fmtShort('fader',v)}</text>
+   ${selected===key?`<rect x="${x-21}" y="${y-15}" width="42" height="30" rx="5" fill="none" class="sel"/>`:''}
+  </g>`;
+}
+function wrapName(t,max=15){const w=t.split(' ');const lines=[''];w.forEach(x=>{if((lines[lines.length-1]+' '+x).trim().length>max&&lines[lines.length-1])lines.push(x);else lines[lines.length-1]=(lines[lines.length-1]+' '+x).trim();});return lines.slice(0,3);}
+
+function render(){
+  let o=`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#1c2029"/></linearGradient></defs>
+   <rect x="4" y="2" width="1132" height="944" rx="14" fill="url(#body)" stroke="#3b4257" stroke-width="2"/>`;
+  STRIPS.forEach((st,i)=>{
+    const x=X0+i*CW+CW/2,id=st.id,has=k=>CTRLS[st.type].includes(k);
+    const active=state[id+'.on'];
+    o+=`<g opacity="${active?1:.42}">`;
+    o+=`<rect x="${X0+i*CW+3}" y="6" width="${CW-6}" height="${Y.fBot-Y.fTop+690}" rx="8" fill="${i%2?'#232834':'#262b37'}" stroke="#1a73e8" stroke-opacity=".35"/>`;
+    o+=`<rect x="${X0+i*CW+6}" y="${Y.hdr}" width="${CW-12}" height="56" rx="6" fill="${active?'#123a78':'#20263a'}"/>`;
+    o+=`<text x="${x}" y="${Y.hdr+19}" fill="#fff" font-size="16" font-weight="800" text-anchor="middle">${st.label}</text>`;
+    wrapName(names[id]).forEach((l,j)=>o+=`<text x="${x}" y="${Y.hdr+32+j*10}" fill="#cfe0ff" font-size="8.5" text-anchor="middle">${esc(l)}</text>`);
+    if(has('gain'))o+=knobSVG(id+'.gain',x,Y.gain);
+    if(st.type==='mono'){o+=btnSVG(id+'.pad',x-21,Y.btn1,'PAD');o+=btnSVG(id+'.hpf',x+21,Y.btn1,'HPF');}
+    if(st.type==='stmic')o+=btnSVG(id+'.hpf',x,Y.btn1,'HPF 80');
+    if(st.type==='usb')o+=swSVG(id+'.usb',x,Y.btn1);
+    if(st.type==='stline')o+=`<text x="${x}" y="${Y.btn1+3}" fill="#56607e" font-size="8" text-anchor="middle">LINE IN</text>`;
+    if(has('comp'))o+=knobSVG(id+'.comp',x,Y.comp);
+    o+=knobSVG(id+'.hi',x,Y.hi,'HIGH');
+    if(has('mid'))o+=knobSVG(id+'.mid',x,Y.mid,'MID');
+    o+=knobSVG(id+'.lo',x,Y.lo,'LOW');
+    o+=knobSVG(id+'.aux1',x,Y.aux1,'AUX1');
+    o+=btnSVG(id+'.pre',x,Y.pre,'PRE');
+    o+=knobSVG(id+'.aux2',x,Y.aux2,'AUX2/FX');
+    o+=knobSVG(id+'.pan',x,Y.pan,st.type==='mono'?'PAN':'BAL');
+    o+=btnSVG(id+'.on',x,Y.on,'ON',38,18);
+    o+=`<circle cx="${x-14}" cy="${Y.peak}" r="3" fill="#5a0000"/><text x="${x-7}" y="${Y.peak+3}" fill="#7d879f" font-size="7.5">PEAK</text>`;
+    o+=btnSVG(id+'.st',x-18,Y.assign,'ST',28,14);
+    o+=btnSVG(id+'.g12',x+18,Y.assign,'1-2',28,14);
+    o+=btnSVG(id+'.pfl',x,Y.pfl,'PFL',30,14);
+    o+=faderSVG(id+'.fader',x+6);
+    o+='</g>';
+  });
+  // ===== MASTER =====
+  const mx=X0+8*CW;
+  o+=`<rect x="${mx+3}" y="6" width="${1132-mx-3}" height="938" rx="8" fill="#20242f" stroke="#1a73e8" stroke-opacity=".35"/>`;
+  o+=`<text x="${mx+170}" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="2">YAMAHA  MG12XU</text>`;
+  // SPX
+  o+=`<rect x="${mx+14}" y="38" width="312" height="190" rx="8" fill="#161a23" stroke="#3b4257"/>`;
+  o+=`<text x="${mx+24}" y="56" fill="#9aa6c3" font-size="10" font-weight="700">SPX DIGITAL MULTI EFFECT</text>`;
+  const pg=state['m.program'],fxOn=state['m.fxOn'];
+  o+=`<rect x="${mx+24}" y="66" width="70" height="48" rx="4" fill="#1a0000" stroke="#400"/>
+      <text x="${mx+59}" y="102" fill="${fxOn?'#ff4a2a':'#6a1a10'}" font-size="34" font-weight="700" text-anchor="middle" font-family="monospace" ${fxOn?'filter="url(#glow)"':''}>${String(pg).padStart(2,'0')}</text>
+      <text x="${mx+59}" y="130" fill="#ffd27a" font-size="9.5" font-weight="700" text-anchor="middle">${SPX[pg]}</text>`;
+  // program list
+  for(let i=1;i<=24;i++){
+    const col=i<=12?0:1,row=(i-1)%12,lx=mx+24+col*68,ly=146+row*6.6;
+    o+=`<text x="${lx}" y="${ly}" fill="${i===pg?'#ffb020':'#56607e'}" font-size="5.6" font-weight="${i===pg?700:400}">${i} ${SPX[i]}</text>`;
+  }
+  o+=knobSVG('m.program',mx+190,100,'PROGRAM',17);
+  o+=knobSVG('m.param',mx+270,100,'PARAMETER',17);
+  // meter
+  const lv=state['m.stFader']>-60?1:0;
+  for(let i=0;i<12;i++){const c=i<2?'#ff3b3b':i<4?'#ffb020':'#2fcf6b';const lit=lv&&i>=4;
+    o+=`<rect x="${mx+170+i*12}" y="160" width="9" height="5" fill="${lit?c:'#2a2f3a'}"/><rect x="${mx+170+i*12}" y="170" width="9" height="5" fill="${lit?c:'#2a2f3a'}"/>`;}
+  o+=`<text x="${mx+170}" y="190" fill="#6c7898" font-size="7">PEAK  +10  +6  +3   0   −3  −6  −10 −15 −20 −30</text>`;
+  o+=`<circle cx="${mx+300}" cy="205" r="4" fill="#9ab8ff" filter="url(#glow)"/><text x="${mx+290}" y="208" fill="#6c7898" font-size="7.5" text-anchor="end">POWER</text>`;
+  // row 2
+  o+=`<text x="${mx+24}" y="252" fill="#9aa6c3" font-size="9" font-weight="700">NGUỒN MIC / TAI NGHE</text>`;
+  o+=btnSVG('m.phantom',mx+60,290,'+48V',48,20,'#ff3b3b');
+  o+=`<text x="${mx+60}" y="314" fill="#6c7898" font-size="7.5" text-anchor="middle">PHANTOM</text>`;
+  o+=knobSVG('m.phones',mx+160,292,'PHONES');
+  o+=swSVG('m.source',mx+260,292);
+  o+=`<text x="${mx+260}" y="276" fill="#9aa6c3" font-size="8.5" text-anchor="middle">SOURCE</text>`;
+  // send master
+  o+=`<text x="${mx+24}" y="352" fill="#9aa6c3" font-size="9" font-weight="700">SEND MASTER</text>`;
+  o+=knobSVG('m.aux1m',mx+110,396,'AUX1');
+  o+=knobSVG('m.aux2m',mx+210,396,'AUX2');
+  // master strips
+  const fx=mx+65,gx=mx+170,sx=mx+275;
+  o+=`<text x="${fx}" y="460" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">FX RTN</text>`;
+  o+=`<text x="${gx}" y="460" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">GROUP 1-2</text>`;
+  o+=`<text x="${sx}" y="460" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">STEREO</text>`;
+  o+=knobSVG('m.fxAux1',fx,506,'AUX1 (PRE)');
+  o+=btnSVG('m.fxOn',fx,Y.on,'ON',38,18);
+  o+=btnSVG('m.fxPfl',fx,Y.pfl,'PFL',30,14);
+  o+=faderSVG('m.fxFader',fx+6);
+  o+=btnSVG('m.grpOn',gx,Y.on,'ON',38,18);
+  o+=btnSVG('m.grpSt',gx,Y.assign,'ST',28,14);
+  o+=faderSVG('m.grpFader',gx+6,'#8a8a8a');
+  o+=faderSVG('m.stFader',sx+6,'#e53935');
+  document.getElementById('mixer').innerHTML=o;
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ===================== TƯƠNG TÁC ===================== */
+const svg=document.getElementById('mixer');
+let drag=null;
+function svgPt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+svg.addEventListener('pointerdown',e=>{
+  const g=e.target.closest('.ctl');if(!g)return;
+  const key=g.dataset.key,k=key.split('.')[1],m=META[k];
+  selected=key;
+  if(editMode){
+    if(m.k==='btn'||m.k==='sw'){state[key]=!state[key];saveCustom();}
+    else{e.preventDefault();drag={key,k,m,startY:svgPt(e).y,startV:state[key],fader:m.k==='fader'};
+      if(drag.fader){state[key]=y2fader(svgPt(e).y);}}
+  }
+  render();showInfo(key);
+  if(window.innerWidth<1100&&!editMode)document.getElementById('infoCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+window.addEventListener('pointermove',e=>{
+  if(!drag)return;e.preventDefault();
+  const y=svgPt(e).y;
+  if(drag.fader)state[drag.key]=y2fader(y);
+  else{const range=drag.m.max-drag.m.min;let v=drag.startV+(drag.startY-y)*range/140;
+    v=Math.round(Math.max(drag.m.min,Math.min(drag.m.max,v)));state[drag.key]=v;}
+  render();showInfo(drag.key);
+},{passive:false});
+window.addEventListener('pointerup',()=>{if(drag){drag=null;saveCustom();}});
+
+function saveCustom(){
+  const p=presetState(curMode),diff={};
+  for(const k in state)if(state[k]!==p[k])diff[k]=state[k];
+  if(Object.keys(diff).length)LS.set('custom.'+curMode.id,diff);else LS.del('custom.'+curMode.id);
+  renderModes();renderTable();renderDiff();
+}
+
+function showInfo(key){
+  const [id,k]=key.split('.'),m=META[k],v=state[key];
+  const preset=presetState(curMode)[key];
+  const note=curMode.notes[key]||curMode.notes[key.replace(/^c2\./,'c1.')];
+  const nm=id==='m'?'Khu vực tổng (master)':`Kênh ${STRIPS.find(s=>s.id===id).label} – ${esc(names[id])}`;
+  let h=`<div class="k">${m.n}</div><div class="ch">${nm}</div>
+   <div class="val">${fmt(k,v)}</div>`;
+  if(v!==preset)h+=`<div class="ch">Gợi ý gốc của chế độ: <b>${fmt(k,preset)}</b> (anh đã chỉnh tay)</div>`;
+  h+=`<p>${m.d}</p>`;
+  if(note)h+=`<div class="note">💡 ${note}</div>`;
+  if(k==='gain')h+=`<div class="note">🎯 Vị trí ghi ở đây chỉ là điểm bắt đầu. Luôn chỉnh lại theo đèn <b>PEAK</b>: nói/hát to nhất → PEAK chỉ thỉnh thoảng nháy.</div>`;
+  if(editMode)h+=`<p style="color:var(--accent2)">🖐️ Đang bật chỉnh tay: kéo lên/xuống trên nút để đổi giá trị, chạm nút bấm để bật/tắt.</p>`;
+  document.getElementById('info').innerHTML=h;
+}
+
+/* ===================== GIAO DIỆN KHÁC ===================== */
+function renderModes(){
+  document.getElementById('modes').innerHTML=MODES.map(m=>`<button class="mode ${m===curMode?'active':''}" data-m="${m.id}">
+    <div class="ic">${m.ic}</div><b>${m.name}</b><small>${m.short}</small>${LS.get('custom.'+m.id,null)?'<span class="cust">đã chỉnh tay</span>':''}</button>`).join('');
+  document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+}
+function setMode(id){
+  curMode=MODES.find(m=>m.id===id);LS.set('mode',id);
+  state=modeState(curMode);selected=null;
+  document.getElementById('info').innerHTML='<div class="empty">Chạm vào một nút trên hình để xem nó làm gì và nên đặt ở đâu trong chế độ này.</div>';
+  renderAll();
+}
+function renderRoles(){
+  document.getElementById('roles').innerHTML=STRIPS.map(s=>{
+    const on=state[s.id+'.on'],r=curMode.roles[s.id];
+    return `<div class="${on?'':'off'}"><span class="n">${s.label}</span><span>${on?(r||esc(names[s.id])):'Không dùng – tắt ON, fader xuống hết'}<br><small style="color:var(--muted)">${esc(names[s.id])}</small></span></div>`;
+  }).join('');
+}
+function renderSteps(){
+  document.getElementById('steps').innerHTML=curMode.steps.map(s=>`<li>${s}</li>`).join('');
+  document.querySelectorAll('#steps li').forEach(li=>li.onclick=()=>li.classList.toggle('done'));
+  document.getElementById('tips').innerHTML=curMode.tips.map(t=>`<li>${t}</li>`).join('');
+}
+const TCOLS=['gain','pad','hpf','comp','hi','mid','lo','aux1','pre','aux2','pan','on','st','fader'];
+const THEAD={gain:'GAIN',pad:'PAD',hpf:'HPF',comp:'COMP',hi:'HIGH',mid:'MID',lo:'LOW',aux1:'AUX1',pre:'PRE',aux2:'AUX2/FX',pan:'PAN',on:'ON',st:'ST',fader:'FADER'};
+function renderTable(){
+  document.getElementById('tableMode').textContent=curMode.name;
+  document.getElementById('printTitle').textContent='Bàn trộn Yamaha MG12XU – Chế độ: '+curMode.name;
+  let h='<tr><th>Kênh</th><th>Thiết bị / vai trò</th>'+TCOLS.map(c=>`<th>${THEAD[c]}</th>`).join('')+'</tr>';
+  STRIPS.forEach(s=>{
+    const on=state[s.id+'.on'];
+    h+=`<tr class="${on?'':'off'}"><td><b>${s.label}</b></td><td class="l">${curMode.roles[s.id]||esc(names[s.id])}${s.type==='usb'?' <small>['+(state[s.id+'.usb']?'USB':'LINE')+']</small>':''}</td>`;
+    TCOLS.forEach(c=>{const key=s.id+'.'+c;if(!(key in state)){h+='<td>·</td>';return;}
+      h+=`<td class="${changed(key)?'chg':''}">${fmtShort(c,state[key])}</td>`;});
+    h+='</tr>';
+  });
+  document.getElementById('tbl').innerHTML=h;
+  const rows=[['phantom','Phantom +48V'],['program','Hiệu ứng SPX (PROGRAM)'],['param','PARAMETER'],['fxOn','FX RTN – ON'],['fxFader','FX RTN – fader'],['fxAux1','FX RTN – AUX1'],['aux1m','AUX1 MASTER (loa kiểm âm)'],['aux2m','AUX2 MASTER'],['grpOn','GROUP 1-2 ON'],['stFader','STEREO (tổng)'],['phones','PHONES']];
+  document.getElementById('tblM').innerHTML='<tr><th>Nút</th><th>Giá trị</th><th>Ghi chú</th></tr>'+rows.map(([k,l])=>{
+    const key='m.'+k;return `<tr><td class="l">${l}</td><td class="${changed(key)?'chg':''}">${fmt(k,state[key])}</td><td class="l" style="white-space:normal">${curMode.notes[key]||''}</td></tr>`;}).join('');
+}
+function renderDiff(){
+  const sel=document.getElementById('diffFrom');
+  const prev=sel.value;
+  sel.innerHTML=MODES.filter(m=>m!==curMode).map(m=>`<option value="${m.id}">${m.ic} ${m.name}</option>`).join('')+'<option value="__off">⏻ Bàn trộn vừa bật / đã tắt hết (mọi nút về 0)</option>';
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  document.getElementById('diffTo').textContent=curMode.ic+' '+curMode.name;
+  const from=sel.value==='__off'?BASE:modeState(MODES.find(m=>m.id===sel.value));
+  const groups={};
+  Object.keys(state).forEach(key=>{
+    if(from[key]===state[key])return;
+    const [id,k]=key.split('.');
+    (groups[id]=groups[id]||[]).push(`<div>${META[k].n}: ${fmt(k,from[key])} <span class="arrow">➜</span> <b>${fmt(k,state[key])}</b></div>`);
+  });
+  const order=[...STRIPS.map(s=>s.id),'m'];
+  const html=order.filter(id=>groups[id]).map(id=>`<div class="diff-group"><b>${id==='m'?'Khu vực tổng / hiệu ứng':'Kênh '+STRIPS.find(s=>s.id===id).label+' – '+esc(names[id])}</b>${groups[id].join('')}</div>`).join('');
+  document.getElementById('diffBox').innerHTML=html||'<p style="color:var(--muted)">Hai chế độ giống nhau, không cần chỉnh gì.</p>';
+}
+function renderAll(){
+  document.getElementById('modeTitle').textContent=curMode.ic+' '+curMode.name;
+  render();renderModes();renderRoles();renderSteps();renderTable();renderDiff();
+}
+document.getElementById('diffFrom').onchange=renderDiff;
+
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
+  document.querySelectorAll('.tsec').forEach(s=>s.classList.toggle('active',s.id==='sec-'+t.dataset.t));
+});
+// edit
+const btnEdit=document.getElementById('btnEdit');
+btnEdit.onclick=()=>{editMode=!editMode;btnEdit.classList.toggle('on',editMode);btnEdit.textContent='🖐️ Chỉnh tay: '+(editMode?'BẬT':'TẮT');svg.classList.toggle('edit',editMode);
+  toast(editMode?'Kéo lên/xuống trên nút xoay, fader; chạm nút bấm để bật/tắt. Tự lưu trên máy này.':'Đã tắt chỉnh tay');};
+document.getElementById('btnRestore').onclick=()=>{if(!LS.get('custom.'+curMode.id,null)){toast('Chế độ này đang dùng thông số gợi ý');return;}
+  if(confirm('Bỏ các chỉnh tay và quay về thông số gợi ý của chế độ "'+curMode.name+'"?')){LS.del('custom.'+curMode.id);state=presetState(curMode);renderAll();toast('Đã khôi phục mặc định');}};
+// zoom
+const applyZoom=()=>{svg.style.width=(zoom*100)+'%';};
+document.getElementById('zoomIn').onclick=()=>{zoom=Math.min(3,zoom+.25);applyZoom();};
+document.getElementById('zoomOut').onclick=()=>{zoom=Math.max(1,zoom-.25);applyZoom();};
+// names
+const modal=document.getElementById('modalNames');
+document.getElementById('btnNames').onclick=()=>{
+  document.getElementById('nameRows').innerHTML=STRIPS.map(s=>`<div class="mrow"><label>${s.label}</label><input data-id="${s.id}" maxlength="40" value="${esc(names[s.id])}"></div>`).join('');
+  modal.classList.add('show');};
+document.getElementById('namesCancel').onclick=()=>modal.classList.remove('show');
+document.getElementById('namesReset').onclick=()=>{document.querySelectorAll('#nameRows input').forEach(i=>i.value=DEFAULT_NAMES[i.dataset.id]);};
+document.getElementById('namesSave').onclick=()=>{
+  const n={};document.querySelectorAll('#nameRows input').forEach(i=>n[i.dataset.id]=i.value.trim()||DEFAULT_NAMES[i.dataset.id]);
+  names=n;LS.set('names',n);modal.classList.remove('show');renderAll();toast('Đã lưu tên kênh');};
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show');};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600);}
+
+renderAll();
+</script>
+</body>
+</html>
