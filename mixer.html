@@ -123,7 +123,7 @@ select{background:var(--panel2);color:var(--text);border:1px solid var(--line);b
       <p>Chọn chế độ → xem vị trí từng nút trên hình → làm theo các bước</p>
     </div>
     <button class="hbtn" id="btnNames">✏️ Đặt tên kênh</button>
-    <button class="hbtn" onclick="window.print()">🖨️ In bảng thông số</button>
+    <button class="hbtn" id="btnPrint">🖨️ In bảng thông số</button>
   </div>
 </header>
 
@@ -888,8 +888,11 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 const btnEdit=document.getElementById('btnEdit');
 btnEdit.onclick=()=>{editMode=!editMode;btnEdit.classList.toggle('on',editMode);btnEdit.textContent='🖐️ Chỉnh tay: '+(editMode?'BẬT':'TẮT');svg.classList.toggle('edit',editMode);
   toast(editMode?'Kéo lên/xuống trên nút xoay, fader; chạm nút bấm để bật/tắt. Tự lưu trên máy này.':'Đã tắt chỉnh tay');};
-document.getElementById('btnRestore').onclick=()=>{if(!LS.get('custom.'+curMode.id,null)){toast('Chế độ này đang dùng thông số gợi ý');return;}
-  if(confirm('Bỏ các chỉnh tay và quay về thông số gợi ý của chế độ "'+curMode.name+'"?')){LS.del('custom.'+curMode.id);state=presetState(curMode);renderAll();toast('Đã khôi phục mặc định');}};
+document.getElementById('btnRestore').onclick=()=>{if(restoreUndo&&restoreUndo.mid===curMode.id&&Date.now()-restoreUndo.t<5000){LS.set('custom.'+curMode.id,restoreUndo.bak);restoreUndo=null;state=modeState(curMode);renderAll();toast('Đã hoàn tác');return;}
+  if(!LS.get('custom.'+curMode.id,null)){toast('Chế độ này đang dùng thông số gợi ý');return;}
+  const bak=LS.get('custom.'+curMode.id,null),mid=curMode.id;LS.del('custom.'+mid);state=presetState(curMode);renderAll();
+  toast('Đã khôi phục mặc định. Bấm lại "Mặc định" trong 5 giây để hoàn tác');restoreUndo={mid,bak,t:Date.now()};};
+let restoreUndo=null;
 // zoom
 const applyZoom=()=>{svg.style.width=(zoom*100)+'%';};
 document.getElementById('zoomIn').onclick=()=>{zoom=Math.min(3,zoom+.25);applyZoom();};
@@ -907,6 +910,7 @@ document.getElementById('namesSave').onclick=()=>{
 modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show');};
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600);}
 
+document.getElementById('btnPrint').onclick=()=>{try{window.print();}catch(e){}if(window.self!==window.top)setTimeout(()=>{toast('Nếu không hiện hộp thoại in: mở file mixer.html bằng Chrome trên máy tính rồi bấm In');},400);};
 renderAll();
 </script>
 </body>
